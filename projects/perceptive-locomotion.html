@@ -30,11 +30,24 @@
           <h1>Perceptive Locomotion</h1>
           <p class="project-summary">I investigated rewards and terrain observations for humanoid walking on stairs, slopes, and uneven ground.</p>
         </div>
-        <figure class="project-visual"><img class="project-image brand-logo" src="../media/persona-ai-logo.webp" alt="Persona AI" width="768" height="174" /></figure>
+        <figure class="project-visual"><video class="project-image" autoplay muted loop playsinline preload="auto" poster="../media/persona-stairs-hero.webp" width="600" height="480" aria-label="Persona AI humanoid stepping up onto a box and down the other side"><source src="../media/persona-stairs-hero.mp4" type="video/mp4"></video></figure>
       </header>
       <div class="project-layout">
         <div class="project-content">
-
+          <section class="project-media" aria-labelledby="demonstrations"><h2 class="project-section-title" id="demonstrations">Demonstrations</h2><div class="video-options" role="group" aria-label="Choose a demonstration"><button type="button" class="video-choice" data-video="video-pl-heightmap" aria-controls="video-pl-heightmap" aria-pressed="true">Camera + Height Map</button>
+<button type="button" class="video-choice" data-video="video-pl-camera" aria-controls="video-pl-camera" aria-pressed="false">Camera</button>
+<button type="button" class="video-choice" data-video="video-pl-heightmap-only" aria-controls="video-pl-heightmap-only" aria-pressed="false">Height Map</button></div><figure class="video-panel" id="video-pl-heightmap">
+              <video controls playsinline preload="metadata" poster="../media/persona-stairs-heightmap.webp" style="aspect-ratio:32 / 9;" aria-labelledby="caption-pl-heightmap"><source src="../media/persona-stairs-heightmap.mp4" type="video/mp4"><a href="../media/persona-stairs-heightmap.mp4">Open video</a></video>
+              <figcaption id="caption-pl-heightmap">Hardware test without a safety gantry. Left: lab camera. Right: the height map the robot recorded during the same run.</figcaption>
+            </figure>
+<figure class="video-panel" id="video-pl-camera">
+              <video controls playsinline preload="metadata" poster="../media/persona-stairs.webp" aria-labelledby="caption-pl-camera"><source src="../media/persona-stairs-camera.mp4" type="video/mp4"><a href="../media/persona-stairs-camera.mp4">Open video</a></video>
+              <figcaption id="caption-pl-camera">Hardware test without a safety gantry: stepping up onto a box and down the other side.</figcaption>
+            </figure>
+<figure class="video-panel" id="video-pl-heightmap-only">
+              <video controls playsinline preload="metadata" poster="../media/persona-stairs-heightmap-only.webp" aria-labelledby="caption-pl-heightmap-only"><source src="../media/persona-stairs-heightmap-only.mp4" type="video/mp4"><a href="../media/persona-stairs-heightmap-only.mp4">Open video</a></video>
+              <figcaption id="caption-pl-heightmap-only">The height map the robot recorded during the same run, with the robot's logged pose.</figcaption>
+            </figure></section>
           <h2 class="project-section-title" id="reward-design-foot-placement">Reward design &amp; foot placement</h2>
           <ul class="contribution-list">
             <li>I adapted foot-placement rewards in an existing humanoid walking environment, comparing penalties based on the largest terrain measurement with ones that combined measurements across the foot.</li>
@@ -52,6 +65,7 @@
         </div>
         <aside class="project-contents" aria-label="On this page">
           <p class="section-label">On this page</p>
+          <a href="#demonstrations">Demonstrations</a>
           <a href="#reward-design-foot-placement">Reward design &amp; foot placement</a>
           <a href="#perception-policy-training">Perception &amp; policy training</a>
         </aside>

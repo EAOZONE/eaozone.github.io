@@ -26,11 +26,16 @@ choices.forEach(button => {
 });
 if (choices.length) selectVideo(choices[0].dataset.video);
 
-videos.forEach(video => {
+// Muted header loops play on their own; only videos with controls pause each other.
+const playerVideos = videos.filter(video => video.controls);
+playerVideos.forEach(video => {
   video.addEventListener('play', () => {
-    videos.forEach(other => { if (other !== video) other.pause(); });
+    playerVideos.forEach(other => { if (other !== video) other.pause(); });
   });
 });
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('video[autoplay]').forEach(video => video.pause());
+}
 window.addEventListener('pagehide', () => videos.forEach(video => video.pause()));
 
 const lightbox = document.getElementById('lightbox');
